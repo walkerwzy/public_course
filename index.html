@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D太阳光反射仿真器</title>
+    <link rel="stylesheet" href="style.css">
+    <script async src="https://unpkg.com/es-module-shims@1.6.3/dist/es-module-shims.js"></script>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div class="app-container">
+        <div class="main-content">
+            <div class="scene-wrapper">
+                <div id="scene-container"></div>
+            </div>
+            
+            <div class="timeline-container">
+                <div class="timeline-header">
+                    <span class="time-label">日出: <span id="sunrise-time">--:--</span></span>
+                    <span class="time-label">当前时间: <span id="current-time">--:--:--</span></span>
+                    <span class="time-label">日落: <span id="sunset-time">--:--</span></span>
+                </div>
+                
+                <div class="timeline-controls">
+                    <button id="rewind-btn" class="control-btn">⏪</button>
+                    <button id="play-btn" class="control-btn play-btn">播放</button>
+                    <button id="forward-btn" class="control-btn">⏩</button>
+                    <select id="speed-select" class="speed-select">
+                        <option value="0.0002">0.5x</option>
+                        <option value="0.0005" selected>1x</option>
+                        <option value="0.001">2x</option>
+                        <option value="0.002">4x</option>
+                    </select>
+                </div>
+                
+                <div class="timeline-slider-wrapper">
+                    <input type="range" id="timeline-slider" min="0" max="1" step="0.001" value="0.5">
+                </div>
+            </div>
+        </div>
+        
+        <div class="control-panel">
+            <div class="panel-header">
+                <h2>参数控制面板</h2>
+            </div>
+            
+            <div class="panel-section">
+                <h3>位置与日期</h3>
+                <div class="form-group">
+                    <label for="date-input">日期</label>
+                    <input type="date" id="date-input">
+                </div>
+                <div class="form-group">
+                    <label for="latitude-input">纬度 (°)</label>
+                    <input type="number" id="latitude-input" step="0.0001">
+                </div>
+                <div class="form-group">
+                    <label for="longitude-input">经度 (°)</label>
+                    <input type="number" id="longitude-input" step="0.0001">
+                </div>
+            </div>
+            
+            <div class="panel-section">
+                <h3>目标位置偏移</h3>
+                <div class="form-group">
+                    <label for="target-north-input">正北偏移</label>
+                    <input type="number" id="target-north-input" step="1">
+                </div>
+                <div class="form-group">
+                    <label for="target-east-input">水平偏移</label>
+                    <input type="number" id="target-east-input" step="1">
+                </div>
+            </div>
+            
+            <div class="panel-section">
+                <h3>太阳位置</h3>
+                <div class="display-group">
+                    <span class="label">方位角</span>
+                    <span class="value" id="azimuth-display">--°</span>
+                </div>
+                <div class="display-group">
+                    <span class="label">高度角</span>
+                    <span class="value" id="altitude-display">--°</span>
+                </div>
+            </div>
+            
+            <div class="panel-section">
+                <h3>镜面角度</h3>
+                <div class="display-group">
+                    <span class="label">水平旋转</span>
+                    <span class="value" id="horizontal-rotation-display">--°</span>
+                </div>
+                <div class="display-group">
+                    <span class="label">垂直俯仰</span>
+                    <span class="value" id="vertical-rotation-display">--°</span>
+                </div>
+            </div>
+            
+            <div class="panel-section">
+                <h3>角度偏移</h3>
+                <div class="display-group">
+                    <span class="label">镜面与目标</span>
+                    <span class="value" id="angle-offset-display">--°</span>
+                </div>
+            </div>
+            
+            <div class="panel-section legend">
+                <h3>图例说明</h3>
+                <div class="legend-item">
+                    <div class="legend-color color-north"></div>
+                    <span>正北方向 (N)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color color-east"></div>
+                    <span>正东方向 (E)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color color-normal"></div>
+                    <span>镜面法线</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color color-ray"></div>
+                    <span>入射/反射光线</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
